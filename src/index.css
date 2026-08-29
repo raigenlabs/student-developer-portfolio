@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Cabinet Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Onest', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Onest', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-editorial: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-serif: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cabinet Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Onest', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --font-editorial: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
+
+    --bg-canvas: #F7F6F2;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F0EC;
+    --bg-elevated: #FAFAF7;
+    --bg-hover: #ECEAE5;
+    
+    --text-primary: #111111;
+    --text-secondary: #5F5F5F;
+    --text-muted: #858585;
+    
+    --border-subtle: #E6E4DE;
+    --border-strong: #D8D6D0;
+    
+    --action-primary-bg: #111111;
+    --action-primary-text: #FFFFFF;
+    --action-secondary-bg: #F1F0EC;
+    --action-secondary-text: #111111;
+    --action-secondary-border: #D8D6D0;
+    
+    --success-green: #16803C;
+    --success-green-bg: rgba(22, 128, 60, 0.08);
+    --success-green-border: rgba(22, 128, 60, 0.2);
+
+    /* Full-Screen Navigation Tokens - Light */
+    --menu-bg: #F5F3EE;
+    --menu-text: #161616;
+    --menu-text-muted: #77746F;
+    --menu-text-subtle: #9A9790;
+    --menu-border: rgba(22, 22, 22, 0.10);
+  }
+
+  .dark {
+    --bg-canvas: #0a0a0a;
+    --bg-surface: #0e1014;
+    --bg-subtle: #14171d;
+    --bg-elevated: #181b22;
+    --bg-hover: #1f232b;
+    
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --text-muted: #6B7280;
+    
+    --border-subtle: #1e2026;
+    --border-strong: #2a2d36;
+    
+    --action-primary-bg: #FFFFFF;
+    --action-primary-text: #0a0a0a;
+    --action-secondary-bg: #181b22;
+    --action-secondary-text: #F3F4F6;
+    --action-secondary-border: #2a2d36;
+    
+    --success-green: #22c55e;
+    --success-green-bg: rgba(34, 197, 94, 0.12);
+    --success-green-border: rgba(34, 197, 94, 0.25);
+
+    /* Full-Screen Navigation Tokens - Dark */
+    --menu-bg: #0F0F0F;
+    --menu-text: #F2F0EC;
+    --menu-text-muted: #8F8D89;
+    --menu-text-subtle: #686763;
+    --menu-border: rgba(242, 240, 236, 0.10);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body, .font-sans {
+    font-family: var(--font-body);
+  }
+
+  .font-editorial, .font-serif {
+    font-family: var(--font-editorial);
+  }
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(133, 133, 133, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(133, 133, 133, 0.6);
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+}
+
+.animate-pulse-green {
+  animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Circular Reveal Theme View Transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 99999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* ChatGPT-Style Minimal Bouncing Ball Indicator - 32px diameter ball */
+@keyframes chatgpt-ball-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+.animate-chatgpt-bounce {
+  animation: chatgpt-ball-bounce 0.85s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chatgpt-bounce {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Print & PDF Rendering Pipeline
+   ========================================================================== */
+
+#print-resume-root,
+.print-only-document {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 16mm 14mm 16mm;
+}
+
+@media print {
+  /* 1. Neutralize all root & viewport constraints */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    font-family: var(--font-body) !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    transform: none !important;
+  }
+
+  #root,
+  #root > div {
+    background: transparent !important;
+    background-color: transparent !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    position: static !important;
+    transform: none !important;
+  }
+
+  /* 2. Hide all screen portfolio UI, modals, backdrops & fixed overlays */
+  nav,
+  main,
+  footer,
+  header:not(#print-resume-root header),
+  [role="dialog"],
+  .fixed,
+  .sticky,
+  .no-print,
+  .screen-only {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* 3. Render clean dedicated Print Resume Document */
+  #print-resume-root,
+  .print-only-document,
+  .dark #print-resume-root,
+  .dark .print-only-document {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+  }
+
+  .print-only-document a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* 4. Natural & Uncluttered Pagination Rules */
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-heading {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+}
+
